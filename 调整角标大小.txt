@@ -1,0 +1,70 @@
+﻿Seewo Camera Notice — 角标大小调整方法
+========================================
+
+推荐方式：用 Test.exe 图形工具（不用手改配置）
+----------------------------------------
+双击 dist\Test.exe，可以直接：
+
+1. 显示位置：左上 / 右上 / 左下 / 右下 任选（含贴边距离 margin）
+2. 尺寸：宽 / 高（1080p 基准像素），带绿/红实时预览
+3. 分辨率适配：自动缩放，或强制 2.0 倍在 1080p 上预演 4K 效果
+4. 点右上角 [Test] 按钮展开模拟面板：Smart_Camera 占用（绿）/ Seewo 正在上传（红）
+   两种状态可实机预演（自动停服务→写模拟状态→结束后自动恢复）
+5. 保存后尺寸/位置约 2 秒内自动热加载生效，无需重启服务
+
+手工方式：改配置文件
+------------------------
+C:\ProgramData\SeewoCameraNotice\config.ini
+
+用记事本打开，找到 [ui] 这一段：
+
+    label2=
+    width=48
+    height=20
+    margin=0
+    position=topright
+    scaleOverride=0.0
+
+参数说明
+--------
+width          角标宽度（以 1080p 屏幕为基准，单位像素）
+height         角标高度（以 1080p 屏幕为基准，单位像素）
+margin         距离所选两条屏幕边的空隙；0 = 贴边
+position       显示位置：topright / topleft / bottomright / bottomleft
+scaleOverride  0 = 自动（屏幕高/1080）；>0 强制缩放倍率（如 2.0 = 4K 效果）
+
+本机是 1920×1080 时，实际显示就是 width × height 像素。
+4K（2160p）屏幕会自动放大：48×20 会变成 96×40。
+
+常用尺寸
+--------
+更小：   width=40   height=16
+默认：   width=48   height=20
+更长：   width=64   height=20
+更高：   width=60   height=24
+再大：   width=80   height=28
+
+改完保存，然后重启服务
+----------------------
+在“命令提示符”里执行：
+
+    sc.exe stop SeewoCameraNotice
+    sc.exe start SeewoCameraNotice
+
+或者双击项目里的“一键部署.bat”重新部署。
+（注意：新版角标会自动热加载 width/height/margin/position/scaleOverride，
+手改配置后保存，约 2 秒内生效，不必重启服务；只有检测参数才需要重启。）
+
+注意
+----
+1. 不要填写 label2，留空才会显示纯色长方形。
+2. showResolution 保持 0，否则会变成显示分辨率的文字。
+3. 颜色规则：
+   绿色 = 摄像头被占用
+   红色 = 摄像头 + 麦克风 + Seewo 正在上传
+   其他 = 完全隐藏（不会显示黑块）
+4. 日志文件：
+   D:\Seewo_camera_natices\Logs\yyyy-MM-dd.log
+   一天一个文件，时间精确到秒。
+5. 状态检查：
+   双击 D:\Seewo_camera_natices\自检.bat
