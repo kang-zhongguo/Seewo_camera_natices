@@ -57,8 +57,8 @@
 
 | 方式 | 地址 |
 | --- | --- |
-| 蓝奏云 | （待补：发布包下载链接） |
-| Github Release | （待补：Release 页面链接） |
+| 蓝奏云 | <https://wwbem.lanzoum.com/iqBey4kcuzsf?pwd=7t1r> |
+| Github Release | <https://github.com/kang-zhongguo/Seewo_camera_natices/releases/latest> |
 
 下载后选择 D 盘的任意目录解压，解压好后进入目录，双击 **一键部署.bat** 即可
 （在保证关闭还原、重启不会消失的情况下）。脚本会自动提权：停旧服务 → 编译 → 装服务 → 启动。
